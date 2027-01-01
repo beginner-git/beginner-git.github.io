@@ -1,0 +1,25 @@
+---
+layout: default
+home: true
+---
+<section class="intro">
+<div><div class="meta">EDGE AI &nbsp; / &nbsp; SYSTEMS</div>
+{% capture intro %}{% include intro.md %}{% endcapture %}
+{{ intro | markdownify }}</div>
+<svg aria-hidden="true" viewBox="0 0 255 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".22"/></pattern>
+<g id="task"><rect width="40" height="17" rx="3" fill="#09827b"/><rect x="43" width="57" height="17" rx="3" fill="#61b9a7"/><rect x="103" width="27" height="17" rx="3" fill="#ea854e"/></g></defs>
+<rect width="255" height="156" fill="url(#grid)"/>
+<path d="M13 25H241M13 131H241" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 5"/>
+<use href="#task" x="13" y="39"/><use href="#task" x="56" y="69"/><use href="#task" x="99" y="99"/>
+</svg>
+</section>
+<section id="notes"><h2>文章 <span>NOTES</span></h2>
+{% for post in site.posts %}
+<a class="row" href="{{ post.url | relative_url | escape }}">
+<time>{{ post.date | date: "%Y.%m.%d" }}</time>
+<div><div class="meta">{{ post.topic | default: "Notes" | escape }}</div><h3>{{ post.title | escape }}</h3>{% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}</div><span class="arrow">↗</span></a>
+{% else %}
+<p>第一篇笔记正在整理中。</p>
+{% endfor %}
+</section>

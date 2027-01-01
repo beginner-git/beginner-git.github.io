@@ -1,0 +1,24 @@
+# This working tree is public. Only include site sources and dated posts.
+/*
+!/.gitignore
+!/README.md
+!/_config.yml
+!/index.html
+!/_layouts/
+/_layouts/*
+!/_layouts/default.html
+!/_includes/
+/_includes/*
+!/_includes/intro.md
+!/_posts/
+/_posts/*
+!/_posts/????-??-??-*.md
+!/assets/
+/assets/*
+!/assets/site.css
+!/assets/*.png
+!/assets/*.jpg
+!/assets/*.jpeg
+!/assets/*.webp
+!/assets/*.gif
+!/assets/*.avif

@@ -1,0 +1,8 @@
+title: Yimin Liu
+description: "端侧 AI 系统、推理优化与软硬件协同的学习笔记"
+github_username: beginner-git
+timezone: America/New_York
+permalink: /notes/:title/
+markdown: kramdown
+future: false
+exclude: ["README.md"]
