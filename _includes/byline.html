@@ -1,0 +1,6 @@
+{% assign entry = include.entry %}
+<div class="byline">
+  <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ entry.date | date: "%b %-d, %Y" }}{% else %}{{ entry.date | date: "%Y 年 %-m 月 %-d 日" }}{% endif %}</time>
+  {% if entry.topic and entry.topic != empty %}<span lang="{{ entry.lang }}">{{ entry.topic | escape }}</span>{% endif %}
+  {% if entry.lang != page.lang %}<span class="language-note">{% if page.lang == 'en' %}Chinese only{% else %}仅英文{% endif %}</span>{% endif %}
+</div>

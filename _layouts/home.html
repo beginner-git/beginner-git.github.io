@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign english = false %}
+{% if page.lang == "en" %}{% assign english = true %}{% endif %}
+<section class="intro">
+  {% capture intro %}{% if english %}{% include intro.en.md %}{% else %}{% include intro.md %}{% endif %}{% endcapture %}
+  {{ intro | markdownify }}
+</section>
+<div class="landscape" aria-hidden="true"></div>
+<section id="notes" class="column">
+  <h2>{% if english %}Articles{% else %}文章{% endif %}</h2>
+  {% for post in site.posts %}
+    {% comment %}Show the other language only when the preferred version is missing.{% endcomment %}
+    {% if post.lang != page.lang %}
+      {% if english %}
+        {% assign preferred_path = post.path | replace: '.md', '.en.md' %}
+      {% else %}
+        {% assign preferred_path = post.path | replace: '.en.md', '.md' %}
+      {% endif %}
+      {% assign preferred = site.posts | where: 'path', preferred_path | first %}
+      {% if preferred %}{% continue %}{% endif %}
+    {% endif %}
+    <a class="row" href="{{ post.url | relative_url | escape }}" hreflang="{{ post.lang }}">
+      {% include byline.html entry=post %}
+      <h3 lang="{{ post.lang }}">{{ post.title | escape }}</h3>
+      {% if post.summary and post.summary != empty %}<p lang="{{ post.lang }}">{{ post.summary | escape }}</p>{% endif %}
+    </a>
+  {% else %}
+    <p class="empty">{% if english %}I’m working on my first post.{% else %}第一篇笔记正在整理中。{% endif %}</p>
+  {% endfor %}
+</section>

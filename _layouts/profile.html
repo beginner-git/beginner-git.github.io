@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="profile column">
+  <header class="identity">
+    <div class="portrait" aria-hidden="true"></div>
+    <h1 lang="en">{{ site.title | escape }}</h1>
+    <a class="handle" href="https://github.com/{{ site.github_username }}">@{{ site.github_username }} <span aria-hidden="true">↗</span></a>
+    <p>{{ page.summary | escape }}</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.lang == "en" %}
+    <a class="back" href="{{ '/' | relative_url }}#notes">← All articles</a>
+  {% else %}
+    <a class="back" href="{{ '/zh/' | relative_url }}#notes">← 全部文章</a>
+  {% endif %}
+</article>

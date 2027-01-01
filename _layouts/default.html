@@ -1,30 +1,88 @@
+{% if page.lang == "en" %}
+  {% assign home_url = "/" %}
+  {% assign alt_home = "/zh/" %}
+  {% assign alt_lang = "zh-CN" %}
+  {% assign alt_path = page.path | replace: ".en.md", ".md" %}
+  {% assign description = site.description %}
+  {% assign notes_label = "Articles" %}
+  {% assign profile_label = "Profile" %}
+  {% assign back_label = "All articles" %}
+  {% assign top_label = "Back to top" %}
+{% else %}
+  {% assign home_url = "/zh/" %}
+  {% assign alt_home = "/" %}
+  {% assign alt_lang = "en" %}
+  {% assign alt_path = page.path | replace: ".md", ".en.md" %}
+  {% assign description = site.description_zh %}
+  {% assign notes_label = "文章" %}
+  {% assign profile_label = "关于我" %}
+  {% assign back_label = "全部文章" %}
+  {% assign top_label = "回到顶部" %}
+{% endif %}
+{% assign profiles = site.pages | where: "layout", "profile" %}
+{% assign profile = profiles | where: "lang", page.lang | first %}
+{% if page.layout == "profile" %}
+  {% assign translation = profiles | where: "lang", alt_lang | first %}
+  {% assign alt_url = translation.url %}
+{% elsif page.home %}
+  {% assign alt_url = alt_home %}
+{% else %}
+  {% assign translation = site.posts | where: "path", alt_path | first %}
+  {% assign alt_url = translation.url %}
+{% endif %}
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{ page.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+<meta name="description" content="{{ page.summary | default: description | escape }}">
+<link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 {% if page.math %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>{% endif %}
 </head>
-<body>
-<header><a class="logo" href="{{ '/' | relative_url }}"><span aria-hidden="true">YL</span>{{ site.title | escape }}</a>
-<nav><a href="{{ '/' | relative_url }}#notes">文章</a><a href="https://github.com/{{ site.github_username }}">GitHub ↗</a></nav></header>
+<body id="top">
+<header class="masthead{% if profile %} has-profile{% endif %}">
+  <a class="logo" aria-label="{{ site.title | escape }}" href="{{ home_url | relative_url }}"><img width="33" height="33" src="{{ '/assets/mark.svg' | relative_url }}" alt=""><span>{{ site.title | escape }}</span></a>
+  <nav>
+    <a href="{{ home_url | relative_url }}#notes">{{ notes_label }}</a>
+    {% if profile %}<a href="{{ profile.url | relative_url }}"{% if page.layout == "profile" %} aria-current="page"{% endif %}>{{ profile_label }}</a>{% endif %}
+    <a href="https://github.com/{{ site.github_username }}">GitHub<svg class="out" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
+    <span class="languages" role="group" aria-label="{% if page.lang == 'en' %}Language{% else %}语言{% endif %}">
+      {% if page.lang == "en" %}
+        <span lang="en" aria-current="page">EN</span>
+        {% if alt_url %}<a href="{{ alt_url | relative_url | escape }}" lang="zh-CN" hreflang="zh-CN">中文</a>{% else %}<span lang="zh-CN" aria-disabled="true">中文</span>{% endif %}
+      {% else %}
+        {% if alt_url %}<a href="{{ alt_url | relative_url | escape }}" lang="en" hreflang="en">EN</a>{% else %}<span lang="en" aria-disabled="true">EN</span>{% endif %}
+        <span lang="zh-CN" aria-current="page">中文</span>
+      {% endif %}
+    </span>
+  </nav>
+</header>
 <main>
-{% if page.home %}
-{{ content }}
+{% if page.home or page.layout == "profile" %}
+  {{ content }}
 {% else %}
-<article>
-<a class="back" href="{{ '/' | relative_url }}#notes">← 全部文章</a>
-<div class="meta"><time>{{ page.date | date: "%Y.%m.%d" }}</time> / {{ page.topic | default: "Notes" | escape }}</div>
-<h1>{{ page.title | escape }}</h1>
-{% assign asset_src = '/assets/' | relative_url | prepend: 'src="' %}
-<div class="prose">{{ content | replace: 'src="../assets/', asset_src }}</div>
-<a class="back" href="{{ '/' | relative_url }}#notes">← 返回文章列表</a>
-</article>
+  <article>
+    <div class="post-title">
+      {% include byline.html entry=page %}
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="column">
+      {% unless alt_url %}
+        <p class="availability" lang="{{ alt_lang }}">
+        {% if page.lang == "en" %}本文暂时只有英文版。<a href="{{ alt_home | relative_url }}#notes">返回中文首页</a>
+        {% else %}This article is currently available in Chinese only. <a href="{{ alt_home | relative_url }}#notes">Back to the English homepage</a>{% endif %}
+        </p>
+      {% endunless %}
+      {% assign asset_src = '/assets/' | relative_url | prepend: 'src="' %}
+      <div class="prose">{{ content | replace: 'src="../assets/', asset_src }}</div>
+      <a class="back" href="{{ home_url | relative_url }}#notes">← {{ back_label }}</a>
+    </div>
+  </article>
 {% endif %}
 </main>
-<footer><span>© {{ site.title | escape }}</span><a href="#">回到顶部 ↑</a></footer>
+<footer class="column"><span>© {{ site.title | escape }}</span><a href="#top">{{ top_label }} ↑</a></footer>
 </body>
 </html>

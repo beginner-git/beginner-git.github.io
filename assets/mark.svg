@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <style>@media (prefers-color-scheme:dark){.ridge{stroke:#c8dde1}}</style>
+  <circle cx="24.5" cy="10" r="4.5" fill="#ec9869"/>
+  <path class="ridge" d="m2 25 11-16 12 17m-8-3 6-7 11 10M7 30h22" stroke="#2b5463" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
